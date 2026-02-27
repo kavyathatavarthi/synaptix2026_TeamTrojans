@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Voting System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Remove CDN Web3 and use local one -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script> -->
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 Blockchain Voting System</h1>
+            <div id="walletStatus" class="wallet-status">
+                <span id="account">Not Connected</span>
+                <button id="connectWallet" class="btn">Connect MetaMask</button>
+                <div id="networkStatus" class="network-status">Network: Not Connected</div>
+            </div>
+        </header>
+
+        <div id="app">
+            <!-- Status Messages -->
+            <div id="statusMessages" class="status-container"></div>
+
+            <!-- Registration Section -->
+            <section id="registrationSection" class="card">
+                <h2>Voter Registration</h2>
+                <form id="registrationForm">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="text" id="aadhaar" placeholder="Aadhaar Number (12 digits)" required pattern="\d{12}">
+                    <input type="date" id="dob" required>
+                    <button type="submit" class="btn" id="registerBtn">Register</button>
+                </form>
+                <div id="registrationResult" class="result-message"></div>
+            </section>
+
+            <!-- Voting Section -->
+            <section id="votingSection" class="card" style="display: none;">
+                <h2>Cast Your Vote</h2>
+                <div id="candidatesList"></div>
+                <div id="votingResult" class="result-message"></div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="card">
+                <h2>Live Results</h2>
+                <div id="results"></div>
+                <button id="refreshResults" class="btn">Refresh Results</button>
+            </section>
+
+            <!-- Admin Panel -->
+            <section id="adminPanel" class="card" style="display: none;">
+                <h2>Admin Panel</h2>
+                <div class="admin-controls">
+                    <button id="startElection" class="btn admin-btn">Start Election</button>
+                    <button id="endElection" class="btn admin-btn">End Election</button>
+                    <div class="candidate-input">
+                        <input type="text" id="candidateName" placeholder="Candidate Name">
+                        <button id="addCandidate" class="btn admin-btn">Add Candidate</button>
+                    </div>
+                    <button id="registerVoterBtn" class="btn admin-btn">Register Current Wallet as Voter</button>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Powered by Ethereum Blockchain | Secure & Transparent Voting</p>
+            <p id="contractInfo">Contract: Not Deployed</p>
+        </footer>
+    </div>
+
+    <!-- Use local Web3.js from node_modules -->
+    <script>
+        // Check for MetaMask on page load
+        window.addEventListener('load', async () => {
+            if (typeof window.ethereum === 'undefined') {
+                document.getElementById('statusMessages').innerHTML = 
+                    '<div class="error-message">⚠️ MetaMask not detected. Please install MetaMask to use this application.</div>';
+                document.getElementById('connectWallet').disabled = true;
+            } else {
+                document.getElementById('statusMessages').innerHTML = 
+                    '<div class="info-message">✅ MetaMask detected. Click "Connect MetaMask" to start.</div>';
+            }
+        });
+    </script>
+    
+    <!-- Load scripts in correct order -->
+    <script src="./web3.min.js"></script> <!-- You'll need to download this -->
+    <script src="web3-handler.js"></script> <!-- Updated handler -->
+    <script src="app.js"></script>
+</body>
+</html>

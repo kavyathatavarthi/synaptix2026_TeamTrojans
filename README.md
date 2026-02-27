@@ -1,1 +1,1 @@
-# synaptix2026_TeamTrojans
+# synaptix2026_TeamTrojan

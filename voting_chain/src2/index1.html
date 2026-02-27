@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏛️ Secure Voting System</h1>
+        <h2>Voter Registration</h2>
+        
+        <div class="form-group">
+            <label for="aadhaar"><i class="fas fa-id-card"></i> Aadhaar Number</label>
+            <!-- <input type="text" id="aadhaar" placeholder="Enter 12-digit Aadhaar number" maxlength="14">-->
+             <input type="text" id="aadhaar" placeholder="Enter Aadhaar">
+             <button onclick="register()">Register</button>
+        </div>
+        
+        <div class="form-group">
+            <label><i class="fab fa-ethereum"></i> Wallet Connection</label>
+            <div class="wallet-info">
+                Connect your MetaMask wallet to verify identity
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <button id="connectWallet" class="btn btn-secondary">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" 
+                     alt="MetaMask" class="metamask-icon" width="24" height="24">
+                Connect MetaMask
+            </button>
+            
+            <button id="registerBtn" class="btn btn-primary">
+                <i class="fas fa-user-check"></i>
+                Register as Voter
+            </button>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary nav-btn" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i> Registration
+            </button>
+            <button class="btn btn-secondary nav-btn" onclick="window.location.href='voting.html'">
+                <i class="fas fa-vote-yea"></i> Go to Voting
+            </button>
+            <button class="btn btn-secondary nav-btn" onclick="window.location.href='results.html'">
+                <i class="fas fa-chart-bar"></i> View Results
+            </button>
+        </div>
+        
+        <div class="info" style="margin-top: 30px; padding: 15px; border-radius: 10px;">
+            <h3><i class="fas fa-info-circle"></i> How to Register:</h3>
+            <ol style="margin-left: 20px; margin-top: 10px;">
+                <li>Enter your 12-digit Aadhaar number</li>
+                <li>Connect your MetaMask wallet</li>
+                <li>Click "Register as Voter" to create your voting identity</li>
+                <li>Once registered, you'll be redirected to the voting page</li>
+            </ol>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
